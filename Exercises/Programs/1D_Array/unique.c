@@ -16,7 +16,7 @@ Problem Statement: Check Whether an Array Has All Unique Elements
             Array elements: 4 9 1 7 2
 
         Output:
-            Palindrome
+            Unique.
 */
 
 #include<stdio.h>
