@@ -609,6 +609,70 @@ int main()
 
     return 0;
 }
+#endif
 
+/*
+11. Write a program that checks wether a given number is a spy number. ?
+
+INPUT: 1124 -> OUTPUT: Spy Number.
+INPUT: 4567 -> OUTPUT: Is not a Spy Number.
+*/
+
+#if 0
+int main()
+{
+    int num;
+    int sum = 0;
+    int pro = 1;
+
+    printf("Enter a Number: ");
+    scanf("%d", &num);
+
+    while(num)
+    {
+        sum += num % 10;
+        pro *= num % 10;
+        num /= 10;
+    }
+
+    if(sum == pro)
+        printf("Spy Number\n");
+    else
+        printf("Is not a Spy Number\n");
+
+    return 0;
+}
+#endif
+
+#if 0
+
+void check_spy(int num, int *sum, int *pro)
+{
+    while(num)
+    {
+        *sum += num % 10;
+        *pro *= num % 10;
+        num /= 10;
+    }
+}
+
+int main()
+{
+    int num;
+    int sum = 0;
+    int pro = 1;
+
+    printf("Enter a Number: ");
+    scanf("%d", &num);
+
+    check_spy(num, &sum, &pro);
+
+    if(sum == pro)
+        printf("Spy Number.\n");
+    else
+        printf("Is not a Spy Number.\n");
+
+    return 0;
+}
 #endif
 
