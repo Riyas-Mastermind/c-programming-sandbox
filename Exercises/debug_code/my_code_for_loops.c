@@ -676,3 +676,85 @@ int main()
 }
 #endif
 
+/*
+12. Write a program to check whether a given number is a Strong Number.
+(Note: A Strong Number is a number whose sum of the factorials of its digits is equal 
+to the number itself).
+    
+For 145, let's find the factorial of each digit:
+    1! = 1
+    4! = 4 x 3 x 2 x 1 = 24
+    5! = 5 x 4 x 3 x 2 x 1 = 120
+    
+Adding them together gives 1 + 24 + 120 = 145. 
+Since the sum of the factorials equals the original number, 145 is a Strong Number.
+    
+INPUT: 145;
+OUTPUT: Strong Number;
+*/
+
+#if 0
+int main()
+{
+    int num, sum = 0, fact = 1;
+    printf("Enter the number: ");
+    scanf("%d", &num);
+
+    int temp = num;
+
+    while(temp)
+    {
+        int rem = temp % 10;
+        while(rem != 0)
+        {
+            fact *= rem--;
+        }
+        sum += fact;
+        fact = 1;
+        temp /= 10;
+    }
+
+    if(sum == num)
+        printf("%d is a Strong Number.\n", num);
+    else
+        printf("%d is not a strong Number.\n", num);
+
+    return 0;
+}
+#endif
+
+#if 0
+
+void check_strong(int num, int *sum)
+{
+    int temp = num, fact = 1;
+    while(temp)
+    {
+        int rem = temp % 10;
+        while(rem != 0)
+        {
+            fact *= rem--;
+        }
+        *sum += fact;
+        fact = 1;
+        temp /= 10;
+    }
+}
+
+int main()
+{
+    int num, sum = 0;
+    printf("Enter the number: ");
+    scanf("%d", &num);
+
+    check_strong(num, &sum);
+
+    if(sum == num)
+        printf("%d is a Strong Number.\n", num);
+    else
+        printf("%d is not a Strong Number.\n", num);
+
+    return 0;
+}
+
+#endif
