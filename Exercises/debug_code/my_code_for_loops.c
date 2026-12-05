@@ -546,3 +546,69 @@ int main()
 }
 
 #endif
+
+/*
+10. Write a program that checks wether a given number is a Niven Number. ?
+
+    INPUT: 18 -> sum -> 1+8 => 9; 18 % 9 == 0; then this Niven Number;
+    INPUT: 19 -> sum -> 1+9 => 10; 19 % 10 != 0; then this is not Niven Number;
+*/
+
+#if 0
+int main()
+{
+    int num;
+    int sum = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    int temp = num;
+
+    while(temp)
+    {
+        sum += temp % 10;
+        temp /= 10;
+    }
+
+    if(num % sum == 0)
+        printf("Niven Number.\n");
+    else
+        printf("Is not a Niven Number.\n");
+
+    return 0;
+}
+#endif
+
+#if 0
+
+void check_niven(int num, int *sum)
+{
+    int temp = num;
+
+    while(temp)
+    {
+        *sum += temp % 10;
+        temp /= 10;
+    }
+}
+
+int main()
+{
+    int num;
+    int sum = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    
+    check_niven(num, &sum);
+
+    if(num % sum == 0)
+        printf("Niven Number.\n");
+    else
+        printf("Is not a Niven Number.\n");
+
+    return 0;
+}
+
+#endif
+
