@@ -758,3 +758,42 @@ int main()
 }
 
 #endif
+
+/*
+13. Write a program to find the sum of even digits and odds ?
+
+INPUT: 12345; 
+OUTPUT: Sum of Even digits = 6;
+        Sum of Odd digits = 9;
+*/
+
+#if 1
+
+int main()
+{
+    int num;
+    printf("Enter the number: ");
+    scanf("%d", &num);
+
+    int even = 0, odd = 0;
+
+    while(num)
+    {
+        int rem = num % 10;
+
+        if(rem % 2 == 0)
+            even += rem;
+        else
+            odd += rem;
+
+        num /= 10;
+    }
+
+    printf("Sum of even digits = %d\n", even);
+    printf("Sum of odd digits = %d\n", odd);
+
+    return 0;
+}
+
+#endif
+
