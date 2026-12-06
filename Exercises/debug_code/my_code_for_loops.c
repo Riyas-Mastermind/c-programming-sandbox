@@ -767,7 +767,7 @@ OUTPUT: Sum of Even digits = 6;
         Sum of Odd digits = 9;
 */
 
-#if 1
+#if 0
 
 int main()
 {
@@ -797,3 +797,467 @@ int main()
 
 #endif
 
+/*
+Pattern Printing
+
+1
+2 3
+3 4 5
+5 6 7 8
+*/
+
+#if 0
+
+int main()
+{
+    int lines;
+    printf("Enter the Number: ");
+    scanf("%d", &lines);
+
+    int start = 1;
+
+    for(int i = 1; i <= lines; i++)
+    {
+        int num = start;
+        for(int j = 1; j <= i; j++)
+        {
+            printf("%d ", num);
+            num++;
+        }
+        printf("\n");
+
+        if(num == 2)
+            start++;
+        else
+            start = num - 1;
+    }
+    return 0;
+}
+
+#endif
+
+
+/*
+Pattern Printing
+
+1
+1 2
+1 2 1
+1 2 1 2
+*/
+
+#if 0
+
+int main()
+{
+    int lines;
+    printf("Enter the lines: ");
+    scanf("%d", &lines);
+
+    for(int i = 1; i <= lines; i++)
+    {
+        int state = 1;
+        for(int j = 1; j <= i; j++)
+        {
+            printf("%d ", state);
+            
+            if(state == 2)
+                state = state - 1;
+            else
+                state++;
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+#endif
+
+
+/*
+Car (Speed Control Simulation)
+Simulate a car with:
+Start
+Stop
+Accelerate
+Decrease speed
+*/
+
+#if 0
+int main()
+{
+    int speed = 0, choice;
+
+    do
+    {
+        printf("\n1. Start Car\n2. Stop Car\n3. Accelerate\n4. Decrease Speed\n5. Exit\n");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1: speed = 10;
+                    printf("Car started. Speed = %d\n", speed);
+                    break;
+            case 2: speed = 0;
+                    printf("Car Stopped.\n"); 
+                    break;
+            case 3: speed += 10; 
+                    printf("Speed = %d\n,", speed);
+                    break;
+            case 4: if(speed >= 10)
+                        speed -= 10;
+                    printf("Speed = %d\n", speed);
+                    break;
+        }       
+    }while(choice != 5);
+
+    return 0;
+}
+#endif
+
+/*
+Fahrenheit to Celsius (start / stop / Increment)
+*/
+
+#if 0
+int main()
+{
+    int start, stop, step;
+    printf("Enter start stop increment: ");
+    scanf("%d %d %d", &start, &stop, &step);
+
+    for(int f = start; f <= stop; f += step)
+    {
+        float c = (f - 32) * 5.0 / 9.0;
+        printf("%d F = %.2fC\n", f, c);
+    }
+}
+#endif
+
+/*
+prime number upto m and n
+*/
+
+#if 0
+int is_prime(int x)
+{
+    if(x < 2)
+        return 0;
+    if(x == 2)
+        return 1;
+    if(x % 2 == 0)
+        return 0;
+
+    for(int i = 3; i <= x / i; i+=2)
+    {
+        if(x % i == 0)
+            return 0;
+    }
+    return 1;
+}
+
+
+int main()
+{
+    int start, end;
+    printf("Enter the start and end: ");
+    scanf("%d %d", &start, &end);
+
+    if(start > end)
+    {
+        int temp = start;
+        start = end;
+        end = temp;
+    }
+
+    for(int i = start; i <= end; i++)
+    {
+        if(is_prime(i))
+            printf("%d ", i);
+    }
+
+    return 0;
+}
+
+#endif
+
+/*
+Find Number of Days in a Given Month
+12
+The Number of days in the month 12 is 31
+*/
+
+#if 0
+int main()
+{
+    int month;
+    scanf("%d", &month);
+
+    switch(month)
+    {
+        case 1:
+        case 3:
+        case 5:
+        case 7:
+        case 8:
+        case 10:
+        case 12:
+            printf("The Number of days in the month %d is 31.\n", month);
+            break;
+
+        case 4:
+        case 6:
+        case 9:
+        case 11:
+            printf("The Number of days in the month %d is 30.\n", month);
+            break;
+
+        case 2:
+            printf("The Number of days in the February month is 28 or 29 (depending on whether it's a leap year).\n");
+            break;
+
+        default:
+            printf("Invalid month number. Please enter a number between 1 and 12.\n");
+            break;
+    }
+    return 0;
+}
+#endif
+
+/*
+GCD (HCF)
+*/
+
+#if 0
+int main()
+{
+    int a, b, min;
+
+    printf("Enter two number: ");
+    scanf("%d %d", &a, &b);
+
+    min = a < b ? a : b;
+
+    while(min)
+    {
+        if(a % min == 0 && b % min == 0)
+        {
+            printf("HCF = %d\n", min);
+            break;
+        }
+        min--;
+    }
+    return 0;
+}
+#endif
+
+/*
+In programming and number theory, a magic number is a number where you repeatedly find the sum of its digits until a single digit is left. 
+    If that final single digit is 1, the number is declared a magic number.
+
+    INPUT: 1729;
+
+    OUTPUT: Magic Number;
+*/
+
+#if 0
+int main()
+{
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    int temp = num;
+    int sum = 0;
+
+    while(temp)
+    {
+        sum += temp % 10;
+        temp /= 10;
+
+        if(temp == 0 && sum != 1)
+        {
+            if(sum <= 9)
+            {
+                printf("%d is not a magic number.\n", num);
+                break;
+            }
+            else if(sum > 9)
+            {
+                temp = sum;
+                sum = 0;
+            }
+        }
+        else if(temp == 0 && sum == 1)
+            printf("%d is a magic number.\n", num);
+    }
+    return 0;
+}
+#endif
+
+/*
+Automorphic number
+*/
+
+#if 0
+int main()
+{
+    int num, count = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    int temp = num;
+
+    while(temp)
+    {
+        temp /= 10;
+        count++;
+    }
+
+    temp = num;
+
+    num = num * num;
+
+    int mod = 1;
+
+    while(count--)
+    {
+        mod *= 10;
+    }
+
+    if(num % mod == temp)
+        printf("Yes\n");
+    else
+        printf("No\n");
+
+    return 0;
+}
+#endif
+
+/*
+An Ugly number is a positive integer whose prime factors only include 2, 3, and 5.
+by convention, 1 is also considered an ugly number.
+*/
+
+#if 0
+
+bool isUgly(int num)
+{
+    if(num <= 0)
+        return false;
+
+    while(num % 2 == 0)
+        num /= 2;
+    while(num % 3 == 0)
+        num /= 3;
+    while(num % 5 == 0)
+        num /= 5;
+
+    return (num == 1);
+}
+
+int main()
+{
+    int num;
+
+    printf("Enter an integer: ");
+    scanf("%d", num);
+
+    if(isUgly(num))
+        printf("%d is an ugly number. \n", num);
+    else
+        printf("%d is not an ugly number. \n", num);
+
+    return 0;
+}
+
+#endif
+
+/*
+Write a program to check whether a given number is an Abundant Number ? 
+
+Input: 12
+Output: This is an Abundant Number.
+
+-> The proper divisors of 12 are 1, 2, 3, 4, and 6. Adding them gives 1+2+3+4+6 = 16, 
+which is greater then 12, So 12 is an Abundant Number.
+*/
+
+#if 0
+
+int main()
+{
+    int num;
+    printf("Enter a Number: ");
+    scanf("%d", &num);
+
+    int sum = 0;
+
+    for(int i = 1; i < num; i++)
+    {
+        if(num % i == 0)
+            sum += i;
+    }
+
+    if(sum > num)
+        printf("%d is an Abundant Number. \n", num);
+    else
+        printf("%d is not an Abundant Number. \n", num);
+
+    return 0;
+}
+
+#endif
+
+/*
+Facatrial of the given number
+*/
+#if 0
+int main()
+{
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    if(num < 0)
+    {
+        printf("Error: Invalid Input.\n");
+        return 1;
+    }
+
+    unsigned long long fact = 1;
+  
+    for(int i = 1; i <= num; i++)
+    {
+        fact *= i;
+    }
+
+    printf("facatrial = %llu\n", fact);
+
+    return 0;
+}
+#endif
+
+/*
+find the sum of 'n' odd natural numbers and display the number too.
+*/
+
+#if 0
+int main()
+{
+    int num;
+    printf("Enter the number: ");
+    scanf("%d", &num);
+
+    int sum = 0;
+    for(int i = 1; i <= num; i++)
+    {
+        if(i % 2)
+            sum += i;
+    }
+
+    printf("Sum of odd numbers is = %d\n", sum);
+    return 0;
+}
+#endif
