@@ -1,6 +1,8 @@
+#if 1
+
 /*
 1. Write a c program that accepts a positive integer N and calculates the sum of all
-numbers from 1 to N. However, numbers divisible by both 3 and 5 must be evcluded
+numbers from 1 to N. However, numbers divisible by both 3 and 5 must be excluded
 form the sum. Display the final sum.
 
 for N = 50, exclude the numbers 15, 30, and 45 because they are divisible by both 3 and 5.
@@ -12,7 +14,7 @@ Output: sum = 1185;
 
 #include<stdio.h>
 
-#if 0
+#if 1
 int main()
 {
     int num, sum = 0;
@@ -39,11 +41,11 @@ int main()
 }
 #endif
 
-#if 0
+#if 1
 
 void get_sum_div_3_5(int num, int *sum)
 {
-    for(int i = 0; i <= num; i++)
+    for(int i = 1; i <= num; i++)
     {
         if(i % 3 == 0 && i % 5 == 0)
             continue;
@@ -89,7 +91,7 @@ INPUT: 153;
 OUTPUT: Armstrong Number;
 */
 
-#if 0
+#if 1
 int main()
 {
     int num;
@@ -129,7 +131,7 @@ int main()
 #endif
 
 
-#if 0
+#if 1
 
 void check_armstrong(int num, int *sum)
 {
@@ -187,7 +189,7 @@ OUTPUT: 7 is a digit.
         7 is odd.
 */
 
-#if 0
+#if 1
 int main()
 {
     char chr;
@@ -229,7 +231,7 @@ int main()
     which is less then 10, So 10 is an Deficient Number.
 */
 
-#if 0
+#if 1 
 
 int main()
 {
@@ -254,7 +256,7 @@ int main()
 
 #endif
 
-#if 0
+#if 1
 
 void check_deficient(int num, int *sum)
 {
@@ -297,7 +299,7 @@ int main()
 
 #include<stdbool.h>
 
-#if 0
+#if 1
 int main()
 {
     int num;
@@ -326,7 +328,7 @@ int main()
 }
 #endif
 
-#if 0
+#if 1
 
 bool check_duck(int num)
 {
@@ -369,7 +371,7 @@ int main()
 Since the process end at 1, 19 is a Happy Number.
 */
 
-#if 0
+#if 1
 int main()
 {
     int num;
@@ -418,7 +420,7 @@ INPUT: 4829;
 OUTPUT: 9 is a Largest Digit;
 */
 
-#if 0
+#if 1
 
 int main()
 {
@@ -461,7 +463,8 @@ The rules to determine a leap year are as follows:
     2. If the year is evenly divisible by 100, it is not a leap year, unless it is also evenly divisible by 400.
 */
 
-#if 0
+#if 1
+
 int main()
 {
     int year;
@@ -475,6 +478,7 @@ int main()
     
     return 0;
 }
+
 #endif
 
 /*
@@ -485,7 +489,7 @@ int main()
     then this is not Neon Number;
 */
 
-#if 0
+#if 1
 
 int main()
 {
@@ -513,7 +517,7 @@ int main()
 
 #endif
 
-#if 0
+#if 1
 
 bool check_neon(int num)
 {
@@ -554,7 +558,7 @@ int main()
     INPUT: 19 -> sum -> 1+9 => 10; 19 % 10 != 0; then this is not Niven Number;
 */
 
-#if 0
+#if 1
 int main()
 {
     int num;
@@ -579,7 +583,7 @@ int main()
 }
 #endif
 
-#if 0
+#if 1
 
 void check_niven(int num, int *sum)
 {
@@ -618,7 +622,7 @@ INPUT: 1124 -> OUTPUT: Spy Number.
 INPUT: 4567 -> OUTPUT: Is not a Spy Number.
 */
 
-#if 0
+#if 1
 int main()
 {
     int num;
@@ -644,7 +648,7 @@ int main()
 }
 #endif
 
-#if 0
+#if 1
 
 void check_spy(int num, int *sum, int *pro)
 {
@@ -693,7 +697,7 @@ INPUT: 145;
 OUTPUT: Strong Number;
 */
 
-#if 0
+#if 1
 int main()
 {
     int num, sum = 0, fact = 1;
@@ -723,7 +727,7 @@ int main()
 }
 #endif
 
-#if 0
+#if 1
 
 void check_strong(int num, int *sum)
 {
@@ -767,7 +771,7 @@ OUTPUT: Sum of Even digits = 6;
         Sum of Odd digits = 9;
 */
 
-#if 0
+#if 1
 
 int main()
 {
@@ -806,7 +810,7 @@ Pattern Printing
 5 6 7 8
 */
 
-#if 0
+#if 1
 
 int main()
 {
@@ -846,7 +850,7 @@ Pattern Printing
 1 2 1 2
 */
 
-#if 0
+#if 1
 
 int main()
 {
@@ -883,7 +887,7 @@ Accelerate
 Decrease speed
 */
 
-#if 0
+#if 1
 int main()
 {
     int speed = 0, choice;
@@ -919,7 +923,7 @@ int main()
 Fahrenheit to Celsius (start / stop / Increment)
 */
 
-#if 0
+#if 1
 int main()
 {
     int start, stop, step;
@@ -938,7 +942,7 @@ int main()
 prime number upto m and n
 */
 
-#if 0
+#if 1
 int is_prime(int x)
 {
     if(x < 2)
@@ -987,7 +991,7 @@ Find Number of Days in a Given Month
 The Number of days in the month 12 is 31
 */
 
-#if 0
+#if 1
 int main()
 {
     int month;
@@ -1028,7 +1032,7 @@ int main()
 GCD (HCF)
 */
 
-#if 0
+#if 1
 int main()
 {
     int a, b, min;
@@ -1060,7 +1064,7 @@ In programming and number theory, a magic number is a number where you repeatedl
     OUTPUT: Magic Number;
 */
 
-#if 0
+#if 1
 int main()
 {
     int num;
@@ -1096,10 +1100,13 @@ int main()
 #endif
 
 /*
-Automorphic number
+This program is designed to check whether a specific number (in this case, 376) is an Automorphic Number (a number whose square ends in the number itself).
+
+INPUT: 376;
+OUTPUT: Automorphic Number;
 */
 
-#if 0
+#if 1
 int main()
 {
     int num, count = 0;
@@ -1140,7 +1147,7 @@ An Ugly number is a positive integer whose prime factors only include 2, 3, and 
 by convention, 1 is also considered an ugly number.
 */
 
-#if 0
+#if 1
 
 bool isUgly(int num)
 {
@@ -1184,7 +1191,7 @@ Output: This is an Abundant Number.
 which is greater then 12, So 12 is an Abundant Number.
 */
 
-#if 0
+#if 1
 
 int main()
 {
@@ -1213,7 +1220,7 @@ int main()
 /*
 Facatrial of the given number
 */
-#if 0
+#if 1
 int main()
 {
     int num;
@@ -1243,7 +1250,7 @@ int main()
 find the sum of 'n' odd natural numbers and display the number too.
 */
 
-#if 0
+#if 1
 int main()
 {
     int num;
@@ -1260,4 +1267,6 @@ int main()
     printf("Sum of odd numbers is = %d\n", sum);
     return 0;
 }
+#endif
+
 #endif
